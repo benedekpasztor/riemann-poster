@@ -73,8 +73,9 @@ def qr_code(fig, x, y, size):
     for row, bits in enumerate(matrix):
         for col, bit in enumerate(bits):
             if bit:
+                # A slight overlap hides hairline seams between modules in print.
                 ax.add_patch(Rectangle(((col + 1) / n, 1 - (row + 2) / n),
-                                       1 / n, 1 / n, color=BLACK, lw=0))
+                                       1.05 / n, 1.05 / n, color=BLACK, lw=0))
 
 
 def footer(fig):
