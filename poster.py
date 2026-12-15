@@ -47,10 +47,11 @@ SERIF = font(GEORGIA, "DejaVu Serif")
 ITALIC = font(GEORGIA_ITALIC, "DejaVu Serif")
 
 
-def title(fig, main, formula, caption_lines):
+def title(fig, main, formula, caption_lines=(), formula_size=44, formula_colour=WHITE):
     fig.text(0.5, 0.947, main, ha="center", va="center", color=WHITE,
              fontproperties=SERIF, fontsize=64)
-    fig.text(0.5, 0.893, formula, ha="center", va="center", color=WHITE, fontsize=44)
+    fig.text(0.5, 0.897, formula, ha="center", va="center", color=formula_colour,
+             fontsize=formula_size)
     for i, line in enumerate(caption_lines):
         fig.text(0.5, 0.180 - i * 0.017, line, ha="center", va="center",
                  color=SOFT, fontproperties=ITALIC, fontsize=19)
@@ -102,15 +103,11 @@ def zeta_poster(fig):
 def primes_poster(fig):
     title(fig, "A prímek spirálja",
           r"$p \;\mapsto\; (\,r = p,\;\; \varphi = p\,)$",
-          ["Minden p prím a p sugarú, p radián szögű pont. 44 spirálkar rajzolódik ki,",
-           "mert 44 radián majdnem pontosan 7 teljes kör. Messzebbről nézve a karok",
-           "710 egyenes sugárrá válnak: 710 ≈ 113 · 2π, ugyanezért jó közelítés a 355/113 ≈ π."])
-    big = fig.add_axes([0.13, 0.305, 0.74, 0.74 * WIDTH / HEIGHT])
-    prime_spirals.galaxy(big, n=20000, dot=9)
-    small = fig.add_axes([0.74, 0.205, 0.19, 0.19 * WIDTH / HEIGHT])
-    prime_spirals.rays(small, n=400000, dot=0.35)
-    fig.text(0.735, 0.235, "távolról:\n710 sugár", ha="right", va="center",
-             color=SOFT, fontproperties=ITALIC, fontsize=16)
+          formula_size=28, formula_colour=SOFT)
+    size = 0.96                                       # the galaxy is 48 cm across
+    height = size * WIDTH / HEIGHT
+    galaxy = fig.add_axes([0.02, 0.475 - height / 2, size, height])
+    prime_spirals.galaxy(galaxy, n=15000, dot=14)
 
 
 POSTERS = {"zeta": zeta_poster, "primes": primes_poster}
